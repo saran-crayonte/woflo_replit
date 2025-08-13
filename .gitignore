@@ -1,0 +1,140 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Go workspace file
+go.work
+
+# Dependency directories (remove the comment below to include it)
+# vendor/
+
+# Go build output
+bin/
+
+# IDE specific files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Debug files
+debug/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Log files
+*.log
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool
+*.out
+
+# Go workspace file
+go.work
+
+# SDK specific
+sdk/node_modules/
+sdk/coverage/
+sdk/.vite/
+sdk/.temp/
+sdk/.tmp/
+sdk/*.log
+sdk/.eslintcache
+sdk/.DS_Store
+sdk/*.tgz
+sdk/.npm
+sdk/.pnp.*
+sdk/.yarn-integrity
+
+# Local development
+.local/
+
+# Build output
+build/
+bin/
+
+
+# Ignore local development environment files
+.env.local
+.env.*.local
+
+ 
+# Ignore JetBrains IDE specific files
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Ignore VS Code specific files
+.vscode/
+!.vscode/extensions.json
+
+# Ignore GoLand specific files
+.idea/
+.idea_modules/
+
+# Ignore macOS specific files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Ignore Windows specific files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Ignore Linux specific files
+*~
+
+# Ignore backup files
+*.bak
+*.backup
+*.swp
+*~.nib
+
+# Ignore local Netlify folder
+.netlify/
+
+# Ignore debug log from npm
+npm-debug.log*
+
+# Ignore Yarn files
+yarn-debug.log*
+yarn-error.log*
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+# Ignore pnpm debug logs
+.pnpm-debug.log*
+
+# Ignore local development environment
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local

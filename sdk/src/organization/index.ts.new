@@ -1,0 +1,124 @@
+import { HttpClient } from '../utils/httpClient';
+
+export interface Organization {
+  uid: string;
+  name: string;
+  slug: string;
+  logo_url?: string;
+  timezone: string;
+  locale: string;
+  created_at: string;
+  updated_at: string;
+  settings: {
+    theme: 'light' | 'dark' | 'system';
+    date_format: string;
+    time_format: string;
+    notifications: {
+      email: boolean;
+      push: boolean;
+      in_app: boolean;
+    };
+  };
+}
+
+export interface OrganizationMember {
+  uid: string;
+  user_id: string;
+  organization_id: string;
+  role: 'admin' | 'member' | 'viewer';
+  status: 'active' | 'pending' | 'suspended';
+  created_at: string;
+  updated_at: string;
+  user: {
+    uid: string;
+    email: string;
+    first_name: string;
+    last_name: string;
+    avatar_url?: string;
+  };
+}
+
+export interface OrganizationInvite {
+  uid: string;
+  email: string;
+  role: 'admin' | 'member' | 'viewer';
+  status: 'pending' | 'accepted' | 'expired' | 'revoked';
+  expires_at: string;
+  created_by: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export class OrganizationService {
+  private http: HttpClient;
+  private static instance: OrganizationService;
+
+  private constructor(httpClient: HttpClient) {
+    this.http = httpClient;
+  }
+
+  public static getInstance(httpClient: HttpClient): OrganizationService {
+    if (!OrganizationService.instance) {
+      OrganizationService.instance = new OrganizationService(httpClient);
+    }
+    return OrganizationService.instance;
+  }
+
+  // Organization CRUD
+  async getOrganization(): Promise<Organization> {
+    return this.http.get('/organizations/me');
+  }
+
+  async updateOrganization(data: Partial<Organization>): Promise<Organization> {
+    return this.http.patch('/organizations/me', data);
+  }
+
+  // Members
+  async getMembers(params?: {
+    status?: 'active' | 'pending' | 'suspended';
+    role?: 'admin' | 'member' | 'viewer';
+    search?: string;
+    page?: number;
+    limit?: number;
+  }): Promise<{ data: OrganizationMember[]; pagination: any }> {
+    return this.http.get('/organizations/members', { params });
+  }
+
+  async updateMemberRole(
+    memberId: string,
+    role: 'admin' | 'member' | 'viewer'
+  ): Promise<OrganizationMember> {
+    return this.http.patch(`/organizations/members/${memberId}/role`, { role });
+  }
+
+  async removeMember(memberId: string): Promise<void> {
+    return this.http.delete(`/organizations/members/${memberId}`);
+  }
+
+  // Invitations
+  async inviteMember(data: {
+    email: string;
+    role: 'admin' | 'member' | 'viewer';
+  }): Promise<OrganizationInvite> {
+    return this.http.post('/organizations/invites', data);
+  }
+
+  async getInvitations(params?: {
+    status?: 'pending' | 'accepted' | 'expired' | 'revoked';
+    page?: number;
+    limit?: number;
+  }): Promise<{ data: OrganizationInvite[]; pagination: any }> {
+    return this.http.get('/organizations/invites', { params });
+  }
+
+  async revokeInvitation(inviteId: string): Promise<void> {
+    return this.http.delete(`/organizations/invites/${inviteId}`);
+  }
+
+  // Settings
+  async updateSettings(settings: Partial<Organization['settings']>): Promise<Organization> {
+    return this.http.patch('/organizations/settings', { settings });
+  }
+}
+
+export default OrganizationService;

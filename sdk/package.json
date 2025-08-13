@@ -1,0 +1,53 @@
+{
+  "name": "@woflo/sdk",
+  "version": "1.0.0",
+  "description": "Official JavaScript SDK for Woflo API",
+  "type": "module",
+  "main": "./dist/woflo-sdk.umd.cjs",
+  "module": "./dist/woflo-sdk.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/woflo-sdk.js",
+      "require": "./dist/woflo-sdk.umd.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build",
+    "build:clean": "rm -rf dist && vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "lint": "eslint src --ext .ts",
+    "type-check": "tsc --noEmit"
+  },
+  "postcss": null,
+  "keywords": [
+    "woflo",
+    "api",
+    "sdk",
+    "browser"
+  ],
+  "author": "Woflo Team",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.10.0",
+    "jwt-decode": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.8.4",
+    "@typescript-eslint/eslint-plugin": "^6.8.0",
+    "@typescript-eslint/parser": "^6.8.0",
+    "eslint": "^8.51.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-prettier": "^5.0.1",
+    "prettier": "^3.0.3",
+    "typescript": "^5.2.2",
+    "vite": "^5.0.0",
+    "vite-plugin-dts": "^3.6.3",
+    "vitest": "^1.0.0"
+  }
+}

@@ -1,0 +1,192 @@
+[
+  {
+    "name": "Starter",
+    "category": "trigger",
+    "icon": "Power",
+    "color": "#6366f1",
+    "description": "Start the workflow",
+    "inputport": 0,
+    "outputport": 1,
+    "type": "starter"
+  },
+  {
+    "name": "Webhook",
+    "category": "trigger",
+    "icon": "Webhook",
+    "color": "#6366f1",
+    "description": "Trigger workflow via HTTP request",
+    "inputport": 0,
+    "outputport": 1,
+    "type": "webhook"
+  },
+  {
+    "name": "Scheduler",
+    "category": "trigger",
+    "icon": "Calendar",
+    "color": "#8b5cf6",
+    "description": "Run workflow on schedule",
+    "inputport": 0,
+    "outputport": 1,
+    "type": "scheduler"
+  },
+  {
+    "name": "Form Submission",
+    "category": "trigger",
+    "icon": "ClipboardList",
+    "color": "#3b82f6",
+    "description": "Trigger when approval forms are submitted",
+    "inputport": 0,
+    "outputport": 1,
+    "type": "formsubmission"
+  },
+  {
+    "name": "PostgreSQL",
+    "category": "database",
+    "icon": "Database",
+    "color": "#336791",
+    "description": "Connect to PostgreSQL database",
+    "inputport": 1,
+    "outputport": 1,
+    "type": "postgres"
+  },
+  {
+    "name": "MS SQL Server",
+    "category": "database",
+    "icon": "Database",
+    "color": "#CC2927",
+    "description": "Connect to Microsoft SQL Server",
+    "inputport": 1,
+    "outputport": 1,
+    "type": "mssql"
+  },
+  {
+    "name": "MySQL",
+    "category": "database",
+    "icon": "Database",
+    "color": "#00758F",
+    "description": "Connect to MySQL database",
+    "inputport": 1,
+    "outputport": 1,
+    "type": "mysql"
+  },
+  {
+    "name": "Send Email",
+    "category": "action",
+    "icon": "Mail",
+    "color": "#f59e0b",
+    "description": "Send email messages",
+    "inputport": 1,
+    "outputport": 1,
+    "type": "sendemail"
+  },
+  {
+    "name": "Approver",
+    "category": "action",
+    "icon": "UserCheck",
+    "color": "#ff7070",
+    "description": "Approve form submissions",
+    "inputport": 1,
+    "outputport": 2,
+    "type": "approver"
+  },
+  {
+    "name": "HTTP Request",
+    "category": "action",
+    "icon": "Globe",
+    "color": "#10b981",
+    "description": "Make HTTP API calls",
+    "inputport": 1,
+    "outputport": 1,
+    "type": "http"
+  },
+  {
+    "name": "Approval",
+    "category": "action",
+    "icon": "FileCheck",
+    "color": "#8b5cf6",
+    "description": "Request user approval",
+    "inputport": 1,
+    "outputport": 1,
+    "type": "approval"
+  },
+  {
+    "name": "If",
+    "category": "logic",
+    "icon": "Code2",
+    "color": "#6366f1",
+    "description": "Conditional branching logic",
+    "inputport": 1,
+    "outputport": 2,
+    "type": "if"
+  },
+  {
+    "name": "Transform",
+    "category": "logic",
+    "icon": "SquarePen",
+    "color": "#06b6d4",
+    "description": "Transform and modify data",
+    "inputport": 1,
+    "outputport": 1,
+    "type": "transform"
+  },
+  {
+    "name": "Switch",
+    "category": "logic",
+    "icon": "Split",
+    "color": "#f849c1",
+    "description": "Custom rules",
+    "inputport": 1,
+    "outputport": 1,
+    "type": "switch"
+  },
+  {
+    "name": "Filter",
+    "category": "logic",
+    "icon": "Filter",
+    "color": "#10b981",
+    "description": "Filter data based on conditions",
+    "inputport": 1,
+    "outputport": 1,
+    "type": "filter"
+  },
+  {
+    "name": "Merge",
+    "category": "logic",
+    "icon": "GitMerge",
+    "color": "#f59e0b",
+    "description": "Merge multiple data streams",
+    "inputport": 2,
+    "outputport": 1,
+    "type": "merge"
+  },
+  {
+    "name": "Wait",
+    "category": "utility",
+    "icon": "Pause",
+    "color": "#9ca3af",
+    "description": "Wait for specified duration",
+    "inputport": 1,
+    "outputport": 1,
+    "type": "wait"
+  },
+  {
+    "name": "Convert to File",
+    "category": "utility",
+    "icon": "FileInput",
+    "color": "#8c6d62",
+    "description": "to-> json/csv",
+    "inputport": 1,
+    "outputport": 1,
+    "type": "convertfile"
+  },
+  {
+    "name": "Log",
+    "category": "utility",
+    "icon": "Eye",
+    "color": "#6b7280",
+    "description": "Log data and events",
+    "inputport": 1,
+    "outputport": 1,
+    "type": "log"
+  }
+]

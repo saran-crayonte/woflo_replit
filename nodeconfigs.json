@@ -1,0 +1,465 @@
+{
+  "formsubmission": {
+    "parameters": {
+      "order": ["approval_type_id", "due_days"],
+    "approval_type_id": { "type": "select", "zoom":true, "options":[], "label": "Choose form type", "required": true , "selectValLabel":"name", "value":"id", "selectValKey":"id",
+     "zoom_url": "approvals/types"},
+     "due_days": { "type": "number", "label": "Due in number of days","required":true }
+    },
+    "settings": {
+      "order": ["always_output_data", "execute_once", "retry_on_fail", "on_error","display_note","note"],
+      "always_output_data": { "type": "checkbox", "label": "Always Output Data" },
+      "execute_once": { "type": "checkbox", "label": "Execute Once" },
+      "retry_on_fail": { "type": "checkbox", "label": "Retry on Fail", "default": 21 },
+      "on_error": { "type": "select", "label": "On Error", "options": ["stop", "continue"], "default": "stop" },
+      "note": { "type": "textarea", "label": "Notes" },
+      "display_note": { "type": "checkbox", "label": "Display Note in Flow" }
+    }
+  },
+  "approval": {
+    "parameters": {
+     "order": ["approval_type_id","auto_map", "data"],
+     "approval_type_id": { "type": "select", "zoom":true, "options":[], "label": "Choose form type", "required": true , "selectValLabel":"name", "value":"id", "selectValKey":"id",
+     "zoom_url": "approvals/types"},
+     "auto_map": { "type": "checkbox", "label": "Auto Map" },
+     "data": { "type": "key-value","key":"key","value":"value", "label": "Body",
+     "key_label":"key","value_label": "value" ,"key_placeholder":"key","value_placeholder": "value"}},
+    "settings": {
+      "order": ["always_output_data", "execute_once", "retry_on_fail", "on_error","display_note","note"],
+      "always_output_data": { "type": "checkbox", "label": "Always Output Data" },
+      "execute_once": { "type": "checkbox", "label": "Execute Once" },
+      "retry_on_fail": { "type": "checkbox", "label": "Retry on Fail", "default": 21 },
+      "on_error": { "type": "select", "label": "On Error", "options": ["stop", "continue"], "default": "stop" },
+      "note": { "type": "textarea", "label": "Notes" },
+      "display_note": { "type": "checkbox", "label": "Display Note in Flow" }
+    }
+    },
+  "postgres": {
+    "parameters": {
+    "type":{"type":"text", "hidden":true ,"default":"postgres"},
+    "credential_id": { "type": "select", "zoom":true, "options":[], "label": "Credential to connect with", "required": true , "selectValLabel":"name", "value":"id", "selectValKey":"id",
+     "zoom_url": "credentials/types/postgres"},
+    "query": { "type": "textarea", "label": "Query","required": true,"example":"Use {{$input.fieldName}} for dynamic values or use direct fieldValue" }
+    },
+    "settings": {
+      "order": ["always_output_data", "execute_once", "retry_on_fail", "on_error","display_note","note"],
+      "always_output_data": { "type": "checkbox", "label": "Always Output Data" },
+      "execute_once": { "type": "checkbox", "label": "Execute Once" },
+      "retry_on_fail": { "type": "checkbox", "label": "Retry on Fail", "default": 21 },
+      "on_error": { "type": "select", "label": "On Error", "options": ["stop", "continue"], "default": "stop" },
+      "note": { "type": "textarea", "label": "Notes" },
+      "display_note": { "type": "checkbox", "label": "Display Note in Flow" }
+    }
+  },
+  "mssql": {
+    "parameters": {
+    "type":{"type":"text", "hidden":true ,"default":"mssql"},
+    "credential_id": { "type": "select", "zoom":true, "options":[], "label": "Credential to connect with", "required": true , "selectValLabel":"name", "value":"id", "selectValKey":"id",
+     "zoom_url": "credentials/types/mssql"},
+    "query": { "type": "textarea", "label": "Query", "required": true,"example":"Use {{$input.fieldName}} for dynamic values or use direct fieldValue" }
+    },
+    "settings": {
+      "order": ["always_output_data", "execute_once", "retry_on_fail", "on_error","display_note","note"],
+      "always_output_data": { "type": "checkbox", "label": "Always Output Data" },
+      "execute_once": { "type": "checkbox", "label": "Execute Once" },
+      "retry_on_fail": { "type": "checkbox", "label": "Retry on Fail", "default": 21 },
+      "on_error": { "type": "select", "label": "On Error", "options": ["stop", "continue"], "default": "stop" },
+      "note": { "type": "textarea", "label": "Notes" },
+      "display_note": { "type": "checkbox", "label": "Display Note in Flow" }
+    }
+  },
+  "mysql": {
+    "parameters": {
+    "type":{"type":"text", "hidden":true ,"default":"mysql"},
+    "credential_id": { "type": "select", "zoom":true, "options":[], "label": "Credential to connect with", "required": true , "selectValLabel":"name", "value":"id", "selectValKey":"id",
+     "zoom_url": "credentials/types/mysql"},
+    "query": { "type": "textarea", "label": "Query", "required": true,"example":"Use {{$input.fieldName}} for dynamic values or use direct fieldValue" }
+    },
+    "settings": {
+      "order": ["always_output_data", "execute_once", "retry_on_fail", "on_error","display_note","note"],
+      "always_output_data": { "type": "checkbox", "label": "Always Output Data" },
+      "execute_once": { "type": "checkbox", "label": "Execute Once" },
+      "retry_on_fail": { "type": "checkbox", "label": "Retry on Fail", "default": 21 },
+      "on_error": { "type": "select", "label": "On Error", "options": ["stop", "continue"], "default": "stop" },
+      "note": { "type": "textarea", "label": "Notes" },
+      "display_note": { "type": "checkbox", "label": "Display Note in Flow" }
+    }
+  },
+  "if": {
+    "custom_parameter":"if",
+    "parameters": {},
+    "settings": {
+      "order": ["always_output_data", "execute_once", "retry_on_fail", "on_error","display_note","note"],
+      "always_output_data": { "type": "checkbox", "label": "Always Output Data" },
+      "execute_once": { "type": "checkbox", "label": "Execute Once" },
+      "retry_on_fail": { "type": "checkbox", "label": "Retry on Fail", "default": 21 },
+      "on_error": { "type": "select", "label": "On Error", "options": ["stop", "continue"], "default": "stop" },
+      "note": { "type": "textarea", "label": "Notes" },
+      "display_note": { "type": "checkbox", "label": "Display Note in Flow" }
+    }
+  },
+  "switch": {
+    "custom_parameter": "switch",
+    "parameters": {},
+    "settings": {
+      "order": ["always_output_data", "execute_once", "retry_on_fail", "on_error","display_note","note"],
+      "always_output_data": { "type": "checkbox", "label": "Always Output Data" },
+      "execute_once": { "type": "checkbox", "label": "Execute Once" },
+      "retry_on_fail": { "type": "checkbox", "label": "Retry on Fail", "default": 21 },
+      "on_error": { "type": "select", "label": "On Error", "options": ["stop", "continue"], "default": "stop" },
+      "note": { "type": "textarea", "label": "Notes" },
+      "display_note": { "type": "checkbox", "label": "Display Note in Flow" }
+    }
+  },
+  "webhook":{
+  "parameters": {
+    "order": ["auth_type", "credential_id","method",  "path", "production","url","port"],
+    "path": { "type": "text", "label": "Path", "required": true },
+    "method": { "type": "select", "label": "Method", "options": ["GET", "POST", "PUT", "PATCH", "DELETE"], "default": "GET" },
+    "url": { "type": "text", "label": "URL", "required": true ,"hidden":false ,"disabled":true },
+    "production":{"type":"checkbox", "label":"Production"},
+    "port":{"type":"text", "label":"port" ,"hidden":true},
+    "auth_type": { "type": "select", "label": "Authentication Type", "options": ["none", "basic_auth", "api_key","jwt"], "default": "none" },
+    "credential_id": { "type": "select", "zoom": true, "label": "Credential to connect with",  "selectValLabel": "name", "selectValKey": "id", "value": "id" ,
+    "zoom_field":"auth_type","zoom_url":"credentials/types" ,"condition":"field.hidden = auth_type == 'none' ? true : false;" }
+  },
+    "settings": {
+      "order": ["display_note","note"],
+      "note": { "type": "textarea", "label": "Notes" },
+      "display_note": { "type": "checkbox", "label": "Display Note in Flow" }
+    }
+  },
+  "convertfile":{
+  "parameters": {
+    "order": ["operation", "output_field","file_name", "add_bom", "pretty",  "delimiter", "header_row"],
+    "operation": { "type": "select", "label": "Method", "options": ["CSV", "JSON"], "default": "JSON" },
+    "output_field": { "type": "text", "label": "Set Field to Output File","default":"binary_stream","disabled":true },
+    "add_bom":{"type":"checkbox", "label":"Add BOM","hidden":true,"mandatory":false , "condition":"field.hidden = operation == 'JSON' ? false : true;"},
+    "pretty":{"type":"checkbox", "label":"Pretty","hidden":true,"mandatory":false , "condition":"field.hidden = operation == 'JSON' ? false : true;"},
+    "file_name":{"type":"text", "label":"File Name","mandatory":false},
+    "delimiter":{"type":"text", "label":"Delimiter","hidden":true ,"mandatory":false, "condition":"field.hidden = operation == 'CSV' ? false : true;"},
+    "header_row":{"type":"checkbox", "label":"Header Row","hidden":true ,"mandatory":false, "condition":"field.hidden = operation == 'CSV' ? false : true;"}
+   
+  },
+    "settings": {
+      "order": ["display_note","note"],
+      "note": { "type": "textarea", "label": "Notes" },
+      "display_note": { "type": "checkbox", "label": "Display Note in Flow" }
+    }
+  },
+  "sendemail":{
+   "parameters": {
+    "order": ["type", "credential_id", "to", "subject", "body","attachment_field"],
+    "type":{"type":"text", "hidden":true, "default":"mail"},
+    "credential_id": { "type": "select", "zoom":true, "options":[], "label": "Credential to connect with", "required": true , "selectValLabel":"name", "value":"id", "selectValKey":"id",
+    "zoom_url": "credentials/types/mail"},
+    "to":{"type":"text","label":"To Email", "required":true},
+    "subject":{"type":"text","label":"Subject", "required":true},
+    "body":{"type":"textarea","label":"Body"},
+    "attachment_field":{"type":"text","label":"Attachments"}
+  },
+    "settings": {
+      "order": ["always_output_data", "execute_once", "retry_on_fail", "on_error","display_note","note"],
+      "always_output_data": { "type": "checkbox", "label": "Always Output Data" },
+      "execute_once": { "type": "checkbox", "label": "Execute Once" },
+      "retry_on_fail": { "type": "checkbox", "label": "Retry on Fail", "default": 21 },
+      "on_error": { "type": "select", "label": "On Error", "options": ["stop", "continue"], "default": "stop" },
+      "note": { "type": "textarea", "label": "Notes" },
+      "display_note": { "type": "checkbox", "label": "Display Note in Flow" }
+    }
+  },
+  "approver":{
+   "parameters": {
+    "order": ["approval_type", "approval_rule", "min_approval_count", "approvers_type", "approvers_values", "escalate", "escalate_to", "escalate_duration"],
+    "approval_type":{"type":"select", "label":"Approval Type","options":["parallel","single"], "default":"single","required":true },
+    "approval_rule": { "type": "select", "label": "Approval Rule", "options": ["all", "any","majority"], "default": "any",
+    "condition": "field.hidden = approval_type == 'single' ? true : false;" },
+    "min_approval_count": { "type": "number", "label": "Min Approval Count", "default":1 ,
+      "condition": " if(approval_type == 'single') {field.hidden=true} else{ field.hidden = approval_rule == 'any' ? true : approval_rule == 'all' ? true : false;}"
+    },
+    "approvers_type":{ "type": "select", "label": "Approver Type", "options": ["roles", "department-managers","users"], "default": "users","required":true },
+    "approvers_values":{"type":"select", "label":"Approvers" ,"required":true, "zoom":true,
+    "selectValLabel":"name", "value":"", "selectValKey":"id","multiSelect":true,
+    "options":[],
+    "condition":"if(approvers_type == 'department-managers'){field.zoom_url = 'organization/managers/departments'; field.selectValLabel = ['departments', 'name']; field.selectValKey = ['department_id', 'manager_id'];}else if(approvers_type == 'roles'){field.zoom_url = 'organization/roles';}else{field.zoom_url = 'organization/users';}" },
+    "escalate":{"type":"checkbox", "label":"Escalate"},
+    "escalate_to":{"type":"select", "label":"Escalate To" ,"required":true, "zoom":true,
+    "selectValLabel":"name", "value":"", "selectValKey":"id","multiSelect":true},
+    "escalate_duration":{"type":"number", "label":"Escalation Hours"}
+  },
+    "settings": {
+      "order": ["always_output_data", "execute_once", "retry_on_fail", "on_error","display_note","note"],
+      "always_output_data": { "type": "checkbox", "label": "Always Output Data" },
+      "execute_once": { "type": "checkbox", "label": "Execute Once" },
+      "retry_on_fail": { "type": "checkbox", "label": "Retry on Fail", "default": 21 },
+      "on_error": { "type": "select", "label": "On Error", "options": ["stop", "continue"], "default": "stop" },
+      "note": { "type": "textarea", "label": "Notes" },
+      "display_note": { "type": "checkbox", "label": "Display Note in Flow" }
+    }
+  },
+
+  "http": {
+    "parameters": {
+      "order": ["method", "url", "auth_type", "credential_id", "send_query", "query_params", "send_headers", "headers", "send_body", "body", "content_type"],
+      "method": { "type": "select", "label": "Method", "required": true, "options": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
+      "url": { "type": "text", "label": "URL", "required": true },
+      "auth_type": { "type": "select", "label": "Authentication Type", "options": ["none", "basic_auth", "api_key", "bearer_token", "header_auth"], "default":"none" },
+      "credential_id": { "type": "select", "zoom": true, "label": "Credential to connect with", "required": true,  "selectValLabel": "name", "selectValKey": "id",
+      "zoom_field": "auth_type", "zoom_url": "credentials/types","condition":"field.hidden = auth_type == 'none' ? true : false;" },
+      "send_query": { "type": "checkbox", "label": "Send Query Parameters" },
+      "query_params": { "type": "key-value", "label": "Query Params", "condition": "field.hidden = send_query == true ? false : true;" },
+      "send_headers": { "type": "checkbox", "label": "Send Headers" },
+      "headers": { "type": "text-array", "label": "Headers", "condition": "field.hidden = send_headers == true ? false : true;" },
+      "send_body": { "type": "checkbox", "label": "Send Body" },
+      "body": { "type": "json", "label": "Body", "condition": "if(send_body == true ) {field.hidden=false} else {field.hidden=true; }" },
+      "content_type": { "type": "select", "label": "Content Type", "options": ["application/json", "multipart/form-data", "application/x-www-form-urlencoded"] }
+    },
+    "settings": {
+      "order": ["always_output_data", "execute_once", "retry_on_fail", "on_error","display_note","note"],
+      "always_output_data": { "type": "checkbox", "label": "Always Output Data" },
+      "execute_once": { "type": "checkbox", "label": "Execute Once" },
+      "retry_on_fail": { "type": "checkbox", "label": "Retry on Fail", "default": 21 },
+      "on_error": { "type": "select", "label": "On Error", "options": ["stop", "continue"], "default": "stop" },
+      "display_note": { "type": "checkbox", "label": "Display Note in Flow" },
+      "note": { "type": "textarea", "label": "Notes" }
+    }
+  },
+  "transform": {
+    "parameters": {
+      "keys": { "type": "array-objects","key":"current_key","value":"new_key", "label": "Body","key_label":"Current key","value_label": "New key" ,"key_placeholder":"Current key","value_placeholder": "New key"}
+       },
+    "settings": {
+      "order": ["always_output_data", "execute_once", "retry_on_fail", "on_error","display_note","note"],
+      "always_output_data": { "type": "checkbox", "label": "Always Output Data" },
+      "execute_once": { "type": "checkbox", "label": "Execute Once" },
+      "retry_on_fail": { "type": "checkbox", "label": "Retry on Fail", "default": 21 },
+      "on_error": { "type": "select", "label": "On Error", "options": ["stop", "continue"], "default": "stop" },
+      "display_note": { "type": "checkbox", "label": "Display Note in Flow" },
+      "note": { "type": "textarea", "label": "Notes" }
+    }
+  },
+  "scheduler": {
+    "parameters": {
+      "order": [
+        "name",
+        "scheduler_type",
+        "months_between_triggers",
+        "trigger_on_day_of_month",
+        "weeks_between_triggers",
+        "trigger_on_weekdays",
+        "days_between_triggers",
+        "hours_between_triggers",
+        "trigger_at_hour",
+        "trigger_at_minute",
+        "minutes_between_triggers",
+        "seconds_between_triggers",
+        "cron_expression"
+      ],
+      "name": {
+        "type": "text",
+        "label": "Name",
+        "required": true,
+        "condition": ""
+      },
+      "scheduler_type": {
+        "type": "select",
+        "label": "Trigger Interval",
+        "required": true,
+        "options": [
+          "none",
+          "Seconds",
+          "Minutes",
+          "Hours",
+          "Days",
+          "Weeks",
+          "Months",
+          "Custom(Cron)"
+        ],
+        "default":"none"
+      },
+      "seconds_between_triggers": {
+        "type": "text",
+        "label": "Seconds Between Triggers",
+        "required": true,
+        "hidden": true,
+        "condition": "if(scheduler_type == 'Seconds' ) {field.hidden=false} else {field.hidden=true; }"
+      },
+      "minutes_between_triggers": {
+        "type": "text",
+        "label": "Minutes Between Triggers",
+        "required": true,
+        "hidden": true,
+        "condition": "if(scheduler_type == 'Minutes' ) {field.hidden=false} else {field.hidden=true; }"
+      },
+      "hours_between_triggers": {
+        "type": "text",
+        "label": "Hours Between Triggers",
+        "required": true,
+        "hidden": true,
+        "condition": "if(scheduler_type == 'Hours' ) {field.hidden=false} else {field.hidden=true; }"
+      },
+      "trigger_at_minute": {
+        "type": "text",
+        "label": "Trigger at Minute",
+        "required": true,
+        "hidden": true,
+        "condition": "if(scheduler_type == 'Hours' || scheduler_type == 'Days' || scheduler_type == 'Weeks' || scheduler_type == 'Months') {field.hidden=false} else {field.hidden=true; }"
+      },
+      "days_between_triggers": {
+        "type": "text",
+        "label": "Days Between Triggers",
+        "required": true,
+        "hidden": true,
+        "condition": "if(scheduler_type == 'Days' ) {field.hidden=false} else {field.hidden=true; }"
+      },
+      "trigger_at_hour": {
+        "type": "select",
+        "label": "Trigger at Hour",
+        "required": true,
+        "hidden": true,
+        "options": [
+          "Midnight","1am","2am","3am","4am","5am","6am","7am","8am","9am","10am","11am",
+          "Noon", "1pm","2pm","3pm","4pm","5pm","6pm",  "7pm","8pm","9pm","10pm","11pm"],
+        "condition": "if(scheduler_type == 'Days'  || scheduler_type == 'Weeks' || scheduler_type == 'Months') {field.hidden=false} else {field.hidden=true; }"
+      },
+      "weeks_between_triggers": {
+        "type": "text",
+        "label": "Weeks Between Triggers",
+        "required": true,
+        "hidden": true,
+        "condition": "if(scheduler_type == 'Weeks' ) {field.hidden=false} else {field.hidden=true; }"
+      },
+      "trigger_on_weekdays": {
+        "type": "select",
+        "label": "Trigger on Weekdays",
+        "required": true,
+        "options": [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "hidden": true,
+        "multiSelect":true,
+        "condition": "if(scheduler_type == 'Weeks' ) {field.hidden=false} else {field.hidden=true; }"
+      },
+      "months_between_triggers": {
+        "type": "text",
+        "label": "Months Between Triggers",
+        "required": true,
+        "hidden": true,
+        "condition": "if(scheduler_type == 'Months' ) {field.hidden=false} else {field.hidden=true; }"
+      },
+      "trigger_on_day_of_month": {
+        "type": "text",
+        "label": "Trigger on Day of Month",
+        "required": true,
+        "hidden": true,
+        "condition": "if(scheduler_type == 'Months' ) {field.hidden=false} else {field.hidden=true; }"
+      },
+      "cron_expression": {
+        "type": "text",
+        "label": "Cron Expression",
+        "required": true,
+        "hidden": true,
+        "placeholder":"eg. 0 10 * 10 tue",
+        "condition": "if(scheduler_type == 'Custom(Cron)') {field.hidden=false} else {field.hidden=true; }",
+        "example":"Format: [Second] [Minute] [Hour] [Day of Month] [Month] [Day of Week]"
+      }
+    },
+    "settings": {
+      "order": ["always_output_data", "execute_once", "retry_on_fail", "on_error","display_note","note"],
+      "always_output_data": {
+        "type": "checkbox",
+        "label": "Always Output Data"
+      },
+      "execute_once": {
+        "type": "checkbox",
+        "label": "Execute Once"
+      },
+      "retry_on_fail": {
+        "type": "checkbox",
+        "label": "Retry on Fail",
+        "default": 21
+      },
+      "on_error": {
+        "type": "select",
+        "label": "On Error",
+        "options": [
+          "stop",
+          "continue"
+        ],
+        "default": "stop"
+      },
+      "note": {
+        "type": "textarea",
+        "label": "Notes"
+      },
+      "display_note": {
+        "type": "checkbox",
+        "label": "Display Note in Flow"
+      }
+    }
+  },
+  "wait": {
+    "parameters": {
+      "order": ["wait_type","duration","unit","wait_until"],
+      "wait_type": {"type": "select","label": "Wait Type","options": ["duration","until"],"default":"duration"},
+      "duration":{
+        "type": "number",
+        "label": "Duration",
+        "required": true,
+        "condition": "if(wait_type == 'duration') {field.hidden=false} else {field.hidden=true; }"
+      },
+      
+      "unit": {"type": "select","label": "Wait Type","options": ["seconds","minutes","hours","days"],"default":"seconds",
+      "condition": "if(wait_type == 'duration') {field.hidden=false} else {field.hidden=true; }" },
+
+      "wait_until": {
+        "type": "datetime",
+        "label": "Wait Until",
+        "required": true,
+        "hidden": true,
+        "condition": "if(wait_type == 'until') {field.hidden=false} else {field.hidden=true; }"
+      
+    }
+    },
+
+    "settings": {
+      "order": ["always_output_data", "execute_once", "retry_on_fail", "on_error","display_note","note"],
+      "always_output_data": {
+        "type": "checkbox",
+        "label": "Always Output Data"
+      },
+      "execute_once": {
+        "type": "checkbox",
+        "label": "Execute Once"
+      },
+      "retry_on_fail": {
+        "type": "checkbox",
+        "label": "Retry on Fail",
+        "default": 21
+      },
+      "on_error": {
+        "type": "select",
+        "label": "On Error",
+        "options": [
+          "stop",
+          "continue"
+        ],
+        "default": "stop"
+      },
+      "note": {
+        "type": "textarea",
+        "label": "Notes"
+      },
+      "display_note": {
+        "type": "checkbox",
+        "label": "Display Note in Flow"
+      }
+    }
+  }
+}
